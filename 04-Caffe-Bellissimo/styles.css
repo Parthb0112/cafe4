@@ -1,0 +1,62 @@
+/* Custom Styles for Caffè Bellissimo */
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #FCF8F2;
+}
+.dark ::-webkit-scrollbar-track {
+  background: #1C1512;
+}
+::-webkit-scrollbar-thumb {
+  background: #C85C42;
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #993E2B;
+}
+
+/* Active Menu Tab State */
+.menu-tab.active {
+  border-bottom: 2px solid #C85C42;
+  color: #C85C42 !important;
+}
+.dark .menu-tab.active {
+  color: #DE9B4E !important;
+  border-bottom: 2px solid #DE9B4E;
+}
+
+/* Quiz Options Selected State */
+.quiz-option.selected {
+  border-color: #C85C42;
+  background-color: rgba(200, 92, 66, 0.08);
+}
+.quiz-option.selected i {
+  opacity: 1;
+}
+
+/* Form validation styling */
+input:invalid.touched, select:invalid.touched, textarea:invalid.touched {
+  border-color: #ef4444;
+}
+input:invalid.touched + .error-msg, select:invalid.touched + .error-msg, textarea:invalid.touched + .error-msg {
+  opacity: 1;
+}
+
+/* Fade In Animations */
+.hero-text-reveal {
+  animation: fadeInUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

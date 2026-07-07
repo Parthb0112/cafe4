@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caffè Bellissimo — Authentic Italian Moments</title>
+  <meta name="description" content="Step into a Roman holiday. Handcrafted espressos, wood-oven baked cannolis, and heritage Italian roasting since 1952.">
+  
+  <!-- SEO Open Graph -->
+  <meta property="og:title" content="Caffè Bellissimo — Authentic Italian Moments">
+  <meta property="og:description" content="Step into a Roman holiday. Handcrafted espressos, wood-oven baked cannolis, and heritage Italian roasting since 1952.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=800&q=80">
+  <meta property="og:type" content="website">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,600&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Playfair Display', 'serif'],
+            sans: ['Lora', 'sans-serif'],
+          },
+          colors: {
+            italian: {
+              cream: '#FCF8F2',
+              darkBg: '#1C1512',
+              terracotta: '#C85C42',
+              terracottaDark: '#993E2B',
+              ochre: '#DE9B4E',
+              forest: '#2A4D3E',
+              forestDark: '#1C342A',
+              chocolate: '#3D2821',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Local Business Schema -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CafeOrCoffeeShop",
+      "name": "Caffè Bellissimo",
+      "image": "https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=800&q=80",
+      "telephone": "+39 06 123 4567",
+      "url": "https://bellissimo.example.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Via del Corso 12",
+        "addressLocality": "Rome",
+        "postalCode": "00186",
+        "addressCountry": "IT"
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        "opens": "07:00",
+        "closes": "23:00"
+      }
+    }
+  </script>
+</head>
+<body class="bg-italian-cream text-italian-chocolate dark:bg-italian-darkBg dark:text-italian-cream antialiased transition-colors duration-300 font-sans">
+
+  <!-- Scroll Progress Indicator -->
+  <div id="scrollProgress" class="fixed top-0 left-0 h-1 bg-italian-terracotta z-50 transition-all duration-100" style="width: 0%;"></div>
+
+  <!-- Loading Screen -->
+  <div id="loader" class="fixed inset-0 bg-italian-cream dark:bg-italian-darkBg z-50 flex flex-col items-center justify-center transition-opacity duration-500">
+    <div class="w-12 h-12 border-4 border-italian-terracotta/20 border-t-italian-terracotta rounded-full animate-spin mb-4"></div>
+    <span class="font-serif italic text-2xl tracking-wider text-italian-terracotta">Caffè Bellissimo</span>
+  </div>
+
+  <!-- Cookie Consent Banner -->
+  <div id="cookieBanner" class="fixed bottom-6 right-6 left-6 md:left-auto md:w-96 bg-white dark:bg-italian-chocolate border border-italian-terracotta/20 p-6 rounded shadow-2xl z-40 transform translate-y-20 opacity-0 transition-all duration-500 flex flex-col gap-4">
+    <p class="text-xs leading-relaxed text-italian-chocolate/80 dark:text-italian-cream/80">We utilize cookies to deliver an authentic retro browsing experience. Accept to continue our Italian journey.</p>
+    <div class="flex gap-3 justify-end text-[10px] font-semibold uppercase tracking-widest">
+      <button id="declineCookies" class="px-4 py-2 hover:text-italian-terracotta transition">Decline</button>
+      <button id="acceptCookies" class="px-5 py-2 bg-italian-terracotta text-white hover:bg-italian-terracottaDark transition rounded-sm">Accept</button>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header id="mainHeader" class="fixed top-0 w-full z-40 border-b border-transparent transition-all duration-300 bg-transparent py-6">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-3 group">
+        <!-- SVG Italian Emblem Logo -->
+        <svg class="w-8 h-8 text-italian-terracotta transition-transform duration-500 group-hover:rotate-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
+          <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z" />
+          <path d="M6 2v3M9 2v3M12 2v3" />
+          <path d="M1 21h18" stroke-linecap="round" />
+        </svg>
+        <span class="font-serif text-xl tracking-wider font-extrabold text-italian-forest dark:text-italian-ochre">Bellissimo</span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden lg:flex items-center gap-8 text-xs font-semibold uppercase tracking-wider text-italian-chocolate/75 dark:text-italian-cream/80">
+        <a href="#about" class="hover:text-italian-terracotta transition">La Storia</a>
+        <a href="#menu" class="hover:text-italian-terracotta transition">Il Menu</a>
+        <a href="#quiz" class="hover:text-italian-terracotta transition">Tasting Quiz</a>
+        <a href="#events" class="hover:text-italian-terracotta transition">Eventi</a>
+        <a href="#blog" class="hover:text-italian-terracotta transition">Giornale</a>
+        <a href="#reservation" class="hover:text-italian-terracotta transition">Prenota</a>
+        <a href="#contact" class="hover:text-italian-terracotta transition">Contatti</a>
+      </nav>
+
+      <!-- Utility Actions -->
+      <div class="hidden lg:flex items-center gap-6">
+        <!-- Favorites Counter Indicator -->
+        <button id="viewFavoritesBtn" class="relative p-2 hover:text-italian-terracotta transition" title="Favorites">
+          <i data-lucide="heart" class="w-5 h-5"></i>
+          <span id="favCount" class="absolute -top-1 -right-1 bg-italian-terracotta text-white text-[9px] w-4 h-4 rounded-full flex items-center justify-center font-bold scale-0 transition-transform">0</span>
+        </button>
+        
+        <!-- Dark Mode Toggle -->
+        <button id="themeToggle" class="p-2 hover:text-italian-terracotta transition" title="Toggle Theme">
+          <i data-lucide="moon" class="w-5 h-5 hidden dark:block"></i>
+          <i data-lucide="sun" class="w-5 h-5 dark:hidden"></i>
+        </button>
+
+        <a href="#reservation" class="px-5 py-2.5 bg-italian-forest hover:bg-italian-forestDark text-white text-xs font-semibold uppercase tracking-wider transition rounded-sm shadow-md">Reserve Table</a>
+      </div>
+
+      <!-- Mobile Controls -->
+      <div class="flex items-center gap-4 lg:hidden">
+        <button id="mobileFavBtn" class="relative p-2 text-italian-chocolate dark:text-italian-cream" title="Favorites">
+          <i data-lucide="heart" class="w-5 h-5"></i>
+          <span id="mobileFavCount" class="absolute -top-1 -right-1 bg-italian-terracotta text-white text-[9px] w-4 h-4 rounded-full flex items-center justify-center font-bold scale-0">0</span>
+        </button>
+        <button id="mobileThemeToggle" class="p-2 text-italian-chocolate dark:text-italian-cream">
+          <i data-lucide="moon" class="w-5 h-5 hidden dark:block"></i>
+          <i data-lucide="sun" class="w-5 h-5 dark:hidden"></i>
+        </button>
+        <button id="menuOpenBtn" class="p-2 text-italian-chocolate dark:text-italian-cream">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Overlay -->
+  <div id="mobileMenu" class="fixed inset-0 bg-italian-cream dark:bg-italian-darkBg z-50 flex flex-col justify-between p-8 transform translate-x-full transition-transform duration-500 ease-out">
+    <div class="flex justify-between items-center">
+      <span class="font-serif text-lg tracking-widest">BELLISSIMO</span>
+      <button id="menuCloseBtn" class="p-2"><i data-lucide="x" class="w-6 h-6"></i></button>
+    </div>
+    
+    <nav class="flex flex-col gap-6 text-2xl font-serif text-left my-auto italic">
+      <a href="#about" class="mobile-link hover:text-italian-terracotta transition">La Storia</a>
+      <a href="#menu" class="mobile-link hover:text-italian-terracotta transition">Il Menu</a>
+      <a href="#quiz" class="mobile-link hover:text-italian-terracotta transition">Tasting Quiz</a>
+      <a href="#events" class="mobile-link hover:text-italian-terracotta transition">Eventi</a>
+      <a href="#blog" class="mobile-link hover:text-italian-terracotta transition">Giornale</a>
+      <a href="#reservation" class="mobile-link hover:text-italian-terracotta transition">Prenota</a>
+      <a href="#contact" class="mobile-link hover:text-italian-terracotta transition">Contatti</a>
+      <a href="#careers" class="mobile-link hover:text-italian-terracotta transition text-base font-sans uppercase tracking-widest">Careers</a>
+    </nav>
+
+    <div class="flex flex-col gap-4">
+      <a href="#reservation" class="w-full text-center py-4 bg-italian-forest text-white text-xs font-semibold uppercase tracking-wider hover:bg-italian-forestDark transition rounded-sm">Prenota un Tavolo</a>
+      <p class="text-xs text-center text-italian-chocolate/50">Via del Corso 12, Rome • +39 06 123 4567</p>
+    </div>
+  </div>
+
+  <!-- Favorites Drawer Modal -->
+  <div id="favModal" class="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300 flex justify-end">
+    <div class="w-full max-w-md bg-italian-cream dark:bg-italian-chocolate p-8 h-full shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col justify-between">
+      <div>
+        <div class="flex justify-between items-center border-b border-italian-chocolate/10 pb-4 mb-6">
+          <h3 class="font-serif text-xl font-semibold">Your Favorites</h3>
+          <button id="closeFavBtn" class="p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <div id="favItemsList" class="flex flex-col gap-4 overflow-y-auto max-h-[60vh]">
+          <p class="text-italian-chocolate/60 dark:text-italian-cream/60 text-sm italic">You haven't saved any items yet. Tap the heart icons on our menu!</p>
+        </div>
+      </div>
+      <div class="border-t border-italian-chocolate/10 pt-6">
+        <a href="#reservation" id="favReserveBtn" class="block w-full text-center py-3 bg-italian-terracotta hover:bg-italian-terracottaDark text-white text-xs font-semibold uppercase tracking-wider transition rounded-sm">Prenota Tavolo</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Happy Hour Sticky Banner -->
+  <div class="bg-italian-ochre/25 py-3 text-center text-xs tracking-wider font-semibold border-b border-italian-chocolate/5">
+    <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+      <span class="mx-auto flex items-center gap-2"><i data-lucide="hourglass" class="w-4 h-4 text-italian-terracotta"></i> <strong>Aperitivo Hour:</strong> 17:00 - 19:00 Daily. Free wood-fired crostini with any Italian red wine.</span>
+      <button onclick="this.parentElement.parentElement.remove()" class="p-1 hover:text-italian-terracotta"><i data-lucide="x" class="w-4 h-4"></i></button>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="min-h-screen relative flex items-center pt-24 overflow-hidden">
+    <div class="absolute right-0 top-0 w-full lg:w-1/2 h-full bg-italian-ochre/15 -z-10 transition-colors"></div>
+    <div class="max-w-7xl mx-auto px-6 md:px-12 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      
+      <!-- Hero Text -->
+      <div class="lg:col-span-6 flex flex-col items-start hero-text-reveal">
+        <span class="text-xs uppercase tracking-widest font-semibold text-italian-terracotta mb-4 block">Dal 1952 • Roma</span>
+        <h1 class="font-serif text-5xl md:text-7xl font-extrabold leading-tight mb-6">
+          Authentic Italian <br><span class="italic text-italian-forest">Moments.</span>
+        </h1>
+        <p class="text-italian-chocolate/80 dark:text-italian-cream/80 max-w-md leading-relaxed mb-8 text-sm md:text-base">
+          Step back into Rome's golden era. Heritage wood-roasted espresso blends, classic pastries, and slow mornings shared over news sheets and conversation.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="#menu" class="px-8 py-4 bg-italian-terracotta text-white hover:bg-italian-terracottaDark transition text-xs font-semibold uppercase tracking-wider rounded-sm shadow-md">Il Menu</a>
+          <a href="#quiz" class="px-8 py-4 border border-italian-chocolate/20 hover:border-italian-terracotta dark:border-italian-cream/20 dark:hover:border-italian-terracotta transition text-xs font-semibold uppercase tracking-wider rounded-sm">Espresso Matchmaker</a>
+        </div>
+      </div>
+
+      <!-- Hero Visual -->
+      <div class="lg:col-span-6 relative flex justify-center">
+        <!-- Frame graphic around visual -->
+        <div class="relative w-full max-w-sm aspect-[4/5] bg-white p-4 dark:bg-italian-chocolate border border-italian-chocolate/10 shadow-2xl rounded-sm transform -rotate-1 hover:rotate-0 transition duration-500">
+          <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=800&q=80" alt="Classic Italian Espresso" class="w-full h-full object-cover rounded-sm filter sepia-[20%] hover:sepia-0 transition duration-700">
+          
+          <div class="absolute top-6 left-6 bg-italian-forest text-white text-[9px] uppercase tracking-widest px-3 py-1 font-semibold rounded-sm shadow-md">Caffetteria Classica</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Story Section -->
+  <section id="about" class="py-24 md:py-32 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+      
+      <!-- Vintage Editorial Collage -->
+      <div class="lg:col-span-6 grid grid-cols-12 gap-4">
+        <div class="col-span-8 aspect-[4/5] overflow-hidden bg-italian-ochre rounded-sm border border-italian-chocolate/10 p-2">
+          <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=600&q=80" alt="Vintage cafe street view" class="w-full h-full object-cover filter contrast-[95%] hover:scale-105 transition duration-700" loading="lazy">
+        </div>
+        <div class="col-span-4 flex flex-col gap-4 justify-end">
+          <div class="aspect-square overflow-hidden bg-italian-ochre rounded-sm border border-italian-chocolate/10 p-1.5">
+            <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=400&q=80" alt="Barista pulling shot" class="w-full h-full object-cover filter contrast-[95%] hover:scale-105 transition duration-700" loading="lazy">
+          </div>
+          <div class="aspect-[3/4] overflow-hidden bg-italian-ochre rounded-sm border border-italian-chocolate/10 p-1.5">
+            <img src="https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=400&q=80" alt="Baked cannolis" class="w-full h-full object-cover filter contrast-[95%] hover:scale-105 transition duration-700" loading="lazy">
+          </div>
+        </div>
+      </div>
+
+      <!-- Story details -->
+      <div class="lg:col-span-6 flex flex-col items-start justify-center">
+        <span class="text-xs uppercase tracking-widest font-semibold text-italian-terracotta mb-4">La Storia</span>
+        <h2 class="font-serif text-3xl md:text-5xl font-extrabold mb-6">A Legacy of Roman Roasts</h2>
+        <p class="text-italian-chocolate/80 dark:text-italian-cream/80 leading-relaxed mb-6 text-sm">
+          Founded in 1952 by Nonno Bellissimo on the corner of Via del Corso, our roastery remains committed to the traditional Italian profile. We source our coffee beans from heritage estates in Central America and India, roasting them dark and rich over oak wood chips.
+        </p>
+        <p class="text-italian-chocolate/80 dark:text-italian-cream/80 leading-relaxed mb-8 text-sm">
+          No fancy syrups, no rush. We serve our coffees with a glass of sparkling water, a lemon rind, and a selection of pastries baked fresh in our wood oven every single morning.
+        </p>
+        
+        <!-- Chef Profile Spot -->
+        <div class="flex items-center gap-4 mt-4 border-t border-italian-chocolate/10 pt-6 w-full">
+          <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=120&q=80" alt="Nonno Giovanni" class="w-14 h-14 rounded-full object-cover filter sepia">
+          <div>
+            <h4 class="font-serif font-semibold text-base text-italian-forest dark:text-italian-ochre">Giovanni Bellissimo</h4>
+            <p class="text-xs text-italian-terracotta uppercase tracking-wider font-semibold">Master Roaster & Founder</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Statistics Counters -->
+  <section class="bg-italian-ochre/15 border-y border-italian-chocolate/10 py-16 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+      <div class="flex flex-col items-center">
+        <span class="font-serif text-4xl md:text-5xl font-extrabold text-italian-forest dark:text-italian-ochre" id="stat-cups" data-target="22400">0</span>
+        <span class="text-[10px] uppercase tracking-wider font-bold text-italian-terracotta mt-2">Espressos Pulled</span>
+      </div>
+      <div class="flex flex-col items-center">
+        <span class="font-serif text-4xl md:text-5xl font-extrabold text-italian-forest dark:text-italian-ochre" id="stat-beans" data-target="74">0</span>
+        <span class="text-[10px] uppercase tracking-wider font-bold text-italian-terracotta mt-2">Years of Heritage</span>
+      </div>
+      <div class="flex flex-col items-center">
+        <span class="font-serif text-4xl md:text-5xl font-extrabold text-italian-forest dark:text-italian-ochre" id="stat-score" data-target="95">0</span>
+        <span class="text-[10px] uppercase tracking-wider font-bold text-italian-terracotta mt-2">Customer Score</span>
+      </div>
+      <div class="flex flex-col items-center">
+        <span class="font-serif text-4xl md:text-5xl font-extrabold text-italian-forest dark:text-italian-ochre" id="stat-roasts" data-target="5">0</span>
+        <span class="text-[10px] uppercase tracking-wider font-bold text-italian-terracotta mt-2">Secret Roast Profiles</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="py-24">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+      <div class="text-center max-w-xl mx-auto mb-16">
+        <span class="text-xs uppercase tracking-widest font-semibold text-italian-terracotta">Our Standard</span>
+        <h2 class="font-serif text-3xl md:text-4xl font-extrabold mt-2">The Bellissimo Standard</h2>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+        <div class="flex flex-col items-start border-l-2 border-italian-terracotta pl-6">
+          <i data-lucide="flame" class="w-8 h-8 text-italian-terracotta mb-4"></i>
+          <h3 class="font-serif text-lg font-semibold mb-2">Wood-Fired Roasting</h3>
+          <p class="text-sm text-italian-chocolate/80 dark:text-italian-cream/80 leading-relaxed">
+            Roasted over dry oak logs to lock in caramelized sweetness and guarantee low acidity.
+          </p>
+        </div>
+        <div class="flex flex-col items-start border-l-2 border-italian-terracotta pl-6">
+          <i data-lucide="clock-2" class="w-8 h-8 text-italian-terracotta mb-4"></i>
+          <h3 class="font-serif text-lg font-semibold mb-2">Traditional 1952 Recipes</h3>
+          <p class="text-sm text-italian-chocolate/80 dark:text-italian-cream/80 leading-relaxed">
+            Our espresso extraction times and temperatures follow the strict standards pulled by Nonno Giovanni.
+          </p>
+        </div>
+        <div class="flex flex-col items-start border-l-2 border-italian-terracotta pl-6">
+          <i data-lucide="cookie" class="w-8 h-8 text-italian-terracotta mb-4"></i>
+          <h3 class="font-serif text-lg font-semibold mb-2">Artisan Bakery</h3>
+          <p class="text-sm text-italian-chocolate/80 dark:text-italian-cream/80 leading-relaxed">
+            Every cannoli, sfogliatella, and loaf of pane is rolled and baked right in our wood fire ovens.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Coffee Recommendation Quiz -->
+  <section id="quiz" class="py-24 bg-italian-ochre/15 scroll-mt-20">
+    <div class="max-w-3xl mx-auto px-6">
+      <div class="text-center mb-12">
+        <span class="text-xs uppercase tracking-widest font-semibold text-italian-terracotta">Tasting Advisor</span>
+        <h2 class="font-serif text-3xl md:text-4xl font-extrabold mt-2">Find Your Italian Blend</h2>
+        <p class="text-italian-chocolate/80 dark:text-italian-cream/80 text-xs mt-3">Find your coffee style in our classical Roman roastery.</p>
+      </div>
+
+      <!-- Quiz Box Container -->
+      <div class="bg-white dark:bg-italian-chocolate border border-italian-chocolate/10 p-8 rounded-sm shadow-xl min-h-[350px] flex flex-col justify-between transition-all duration-500">
+        
+        <!-- Step Indicator -->
+        <div class="flex justify-between items-center text-xs tracking-wider uppercase font-semibold text-italian-chocolate/50 dark:text-italian-cream/50 mb-6">
+          <span id="quizStepText">Question 1 of 3</span>
+          <div class="flex gap-2">
+            <span class="w-6 h-1 bg-italian-terracotta rounded-full transition-all" id="barStep1"></span>
+            <span class="w-6 h-1 bg-italian-chocolate/10 dark:bg-italian-cream/10 rounded-full transition-all" id="barStep2"></span>
+            <span class="w-6 h-1 bg-italian-chocolate/10 dark:bg-italian-cream/10 rounded-full transition-all" id="barStep3"></span>
+          </div>
+        </div>
+
+        <!-- Question Body -->
+        <div id="quizQuestionBody" class="my-auto">
+          <h3 class="font-serif text-xl font-bold mb-6">What density do you prefer in your coffee?</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <button class="quiz-option text-left px-5 py-4 border border-italian-chocolate/15 hover:border-italian-terracotta dark:border-italian-cream/20 dark:hover:border-italian-terracotta rounded transition text-sm flex justify-between items-center" data-val="ristretto">
+              <span>Intense, thick syrup with clean bitterness</span>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-italian-terracotta opacity-0"></i>
+            </button>
+            <button class="quiz-option text-left px-5 py-4 border border-italian-chocolate/15 hover:border-italian-terracotta dark:border-italian-cream/20 dark:hover:border-italian-terracotta rounded transition text-sm flex justify-between items-center" data-val="amaretto">
+              <span>Milder, smooth with sweet hazelnut note</span>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-italian-terracotta opacity-0"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="flex justify-between items-center border-t border-italian-chocolate/10 dark:border-italian-cream/10 pt-6 mt-8">
+          <button id="quizPrevBtn" class="px-5 py-2.5 text-xs font-semibold uppercase tracking-widest text-italian-chocolate/60 hover:text-italian-terracotta transition disabled:opacity-30" disabled>
+            <i data-lucide="arrow-left" class="w-4 h-4 inline-block mr-1"></i> Back
+          </button>
+          <span class="text-xs text-italian-chocolate/50 italic">Select option to proceed</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cafe Menu Section -->
+  <section id="menu" class="py-24 md:py-32 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+      
+      <!-- Title & Search -->
+      <div class="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-6 mb-12">
+        <div>
+          <span class="text-xs uppercase tracking-widest font-semibold text-italian-terracotta">La Carta</span>
+          <h2 class="font-serif text-3xl md:text-5xl font-extrabold mt-2">Il Menu Bellissimo</h2>
+        </div>
+        
+        <!-- Live Search Bar -->
+        <div class="relative w-full lg:w-80">
+          <input type="text" id="menuSearch" placeholder="Search menu..." class="w-full pl-10 pr-4 py-3 bg-white dark:bg-italian-chocolate border border-italian-chocolate/15 focus:border-italian-terracotta focus:outline-none text-xs rounded-sm transition uppercase tracking-wider font-semibold">
+          <i data-lucide="search" class="w-4 h-4 text-italian-chocolate/50 absolute left-3.5 top-3.5"></i>
+        </div>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="flex flex-wrap gap-3 border-b border-italian-chocolate/15 pb-6 mb-12">
+        <button class="menu-tab active px-5 py-2.5 text-xs font-semibold uppercase tracking-wider transition" data-cat="all">Show All</button>
+        <button class="menu-tab px-5 py-2.5 text-xs font-semibold uppercase tracking-wider transition text-italian-chocolate/60 hover:text-italian-terracotta" data-cat="coffee">Featured Coffee</button>
+        <button class="menu-tab px-5 py-2.5 text-xs font-semibold uppercase tracking-wider transition text-italian-chocolate/60 hover:text-italian-terracotta" data-cat="breakfast">Breakfast</button>
+        <button class="menu-tab px-5 py-2.5 text-xs font-semibold uppercase tracking-wider transition text-italian-chocolate/60 hover:text-italian-terracotta" data-cat="lunch">Lunch</button>
+        <button class="menu-tab px-5 py-2.5 text-xs font-semibold uppercase tracking-wider transition text-italian-chocolate/60 hover:text-italian-terracotta" data-cat="desserts">Desserts</button>
+        <button class="menu-tab px-5 py-2.5 text-xs font-semibold uppercase tracking-wider transition text-italian-chocolate/60 hover:text-italian-terracotta" data-cat="drinks">Drinks</button>
+      </div>
+
+      <!-- Menu Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="menuGrid">
+        <!-- Coffee Items -->
+        <div class="menu-card bg-white dark:bg-italian-chocolate border border-italian-chocolate/5 p-6 rounded-sm shadow-sm group hover:shadow-lg transition duration-300" data-category="coffee" data-name="ristretto classico">
+          <div class="flex justify-between items-start mb-4">
+            <span class="text-[10px] uppercase tracking-widest bg-italian-ochre/15 text-italian-terracotta px-2.5 py-1 rounded font-semibold">1952 Recipe</span>
+            <button class="fav-heart-btn p-1 text-italian-chocolate/35 hover:text-italian-terracotta transition" data-id="1">
+              <i data-lucide="heart" class="w-5 h-5 fill-transparent"></i>
+            </button>
+          </div>
+          <h3 class="font-serif text-lg font-bold group-hover:text-italian-terracotta transition duration-300">Ristretto Classico</h3>
+          <p class="text-xs text-italian-chocolate/85 dark:text-italian-cream/70 leading-relaxed mt-2 mb-4">Short pull espresso, extracted over oak wood. Thick crema with hints of hazelnut and cacao.</p>
+          <div class="flex justify-between items-center border-t border-italian-chocolate/5 pt-4 mt-auto">
+            <span class="font-mono text-sm font-semibold">$3.50</span>
+            <span class="text-[10px] uppercase tracking-widest text-italian-chocolate/50">Double shot</span>
+          </div>
+        </div>
+
+        <div class="menu-card bg-white dark:bg-italian-chocolate border border-italian-chocolate/5 p-6 rounded-sm shadow-sm group hover:shadow-lg transition duration-300" data-category="coffee" data-name="caffe amaretto">
+          <div class="flex justify-between items-start mb-4">
+            <span class="text-[10px] uppercase tracking-widest bg-italian-ochre/15 text-italian-terracotta px-2.5 py-1 rounded font-semibold">Sweet Reserve</span>
+            <button class="fav-heart-btn p-1 text-italian-chocolate/35 hover:text-italian-terracotta transition" data-id="2">
+              <i data-lucide="heart" class="w-5 h-5 fill-transparent"></i>
+            </button>
+          </div>
+          <h3 class="font-serif text-lg font-bold group-hover:text-italian-terracotta transition duration-300">Caffè Amaretto</h3>
+          <p class="text-xs text-italian-chocolate/85 dark:text-italian-cream/70 leading-relaxed mt-2 mb-4">Espresso shot combined with steamed milk and organic sweet almond oil extract.</p>
+          <div class="flex justify-between items-center border-t border-italian-chocolate/5 pt-4 mt-auto">
+            <span class="font-mono text-sm font-semibold">$5.00</span>
+            <span class="text-[10px] uppercase tracking-widest text-italian-chocolate/50">Mug</span>
+          </div>
+        </div>
+
+        <!-- Breakfast Items -->
+        <div class="menu-card bg-white dark:bg-italian-chocolate border border-italian-chocolate/5 p-6 rounded-sm shadow-sm group hover:shadow-lg transition duration-300" data-category="breakfast" data-name="cannoli siciliani pastries">
+          <div class="flex justify-between items-start mb-4">
+            <span class="text-[10px] uppercase tracking-widest bg-italian-ochre/15 text-italian-terracotta px-2.5 py-1 rounded font-semibold">Wood Baked</span>
+            <button class="fav-heart-btn p-1 text-italian-chocolate/35 hover:text-italian-terracotta transition" data-id="3">
+              <i data-lucide="heart" class="w-5 h-5 fill-transparent"></i>
+            </button>
+          </div>
+          <h3 class="font-serif text-lg font-bold group-hover:text-italian-terracotta transition duration-300">Cannoli Siciliani</h3>
+          <p class="text-xs text-italian-chocolate/85 dark:text-italian-cream/70 leading-relaxed mt-2 mb-4">Crispy pastry shells rolled and filled with sweet sheep-milk ricotta, chocolate chips, and orange peel.</p>
+          <div class="flex justify-between items-center border-t border-italian-chocolate/5 pt-4 mt-auto">
+            <span class="font-mono text-sm font-semibold">$4.50</span>
+            <span class="text-[10px] uppercase tracking-widest text-italian-chocolate/50">Fresh Daily</span>
+          </div>
+        </div>
+
+        <!-- Lunch Items -->
+        <div class="menu-card bg-white dark:bg-italian-chocolate border border-italian-chocolate/5 p-6 rounded-sm shadow-sm group hover:shadow-lg transition duration-300" data-category="lunch" data-name="panini caprese tomato mozzarella">
+          <div class="flex justify-between items-start mb-4">
+            <span class="text-[10px] uppercase tracking-widest bg-italian-ochre/15 text-italian-terracotta px-2.5 py-1 rounded font-semibold">Classic</span>
+            <button class="fav-heart-btn p-1 text-italian-chocolate/35 hover:text-italian-terracotta transition" data-id="4">
+              <i data-lucide="heart" class="w-5 h-5 fill-transparent"></i>
+            </button>
+          </div>
+          <h3 class="font-serif text-lg font-bold group-hover:text-italian-terracotta transition duration-300">Panini Caprese</h3>
+          <p class="text-xs text-italian-chocolate/85 dark:text-italian-cream/70 leading-relaxed mt-2 mb-4">Fresh buffalo mozzarella, ripe heirloom tomatoes, wild basil pesto pressed on wood-fired focaccia.</p>
+          <div class="flex justify-between items-center border-t border-italian-chocolate/5 pt-4 mt-auto">
+            <span class="font-mono text-sm font-semibold">$11.50</span>
+            <span class="text-[10px] uppercase tracking-widest text-italian-chocolate/50">Hot Pressed</span>
+          </div>
+        </div>
+
+        <!-- Desserts -->
+        <div class="menu-card bg-white dark:bg-italian-chocolate border border-italian-chocolate/5 p-6 rounded-sm shadow-sm group hover:shadow-lg transition duration-300" data-category="desserts" data-name="bellissimo tiramisu cake">
+          <div class="flex justify-between items-start mb-4">
+            <span class="text-[10px] uppercase tracking-widest bg-italian-ochre/15 text-italian-terracotta px-2.5 py-1 rounded font-semibold">House Specialty</span>
+            <button class="fav-heart-btn p-1 text-italian-chocolate/35 hover:text-italian-terracotta transition" data-id="5">
+              <i data-lucide="heart" class="w-5 h-5 fill-transparent"></i>
+            </button>
+          </div>
+          <h3 class="font-serif text-lg font-bold group-hover:text-italian-terracotta transition duration-300">Bellissimo Tiramisù</h3>
+          <p class="text-xs text-italian-chocolate/85 dark:text-italian-cream/70 leading-relaxed mt-2 mb-4">Savoiardi ladyfingers soaked in classic ristretto coffee, layered with mascarpone cream.</p>
+          <div class="flex justify-between items-center border-t border-italian-chocolate/5 pt-4 mt-auto">
+            <span class="font-mono text-sm font-semibold">$8.00</span>
+            <span class="text-[10px] uppercase tracking-widest text-italian-chocolate/50">Plated</span>
+          </div>
+        </div>
+
+        <!-- Drinks -->
+        <div class="menu-card bg-white dark:bg-italian-chocolate border border-italian-chocolate/5 p-6 rounded-sm shadow-sm group hover:shadow-lg transition duration-300" data-category="drinks" data-name="tuscan red wine chanti">
+          <div class="flex justify-between items-start mb-4">
+            <span class="text-[10px] uppercase tracking-widest bg-italian-ochre/15 text-italian-terracotta px-2.5 py-1 rounded font-semibold">Aperitivo</span>
+            <button class="fav-heart-btn p-1 text-italian-chocolate/35 hover:text-italian-terracotta transition" data-id="6">
+              <i data-lucide="heart" class="w-5 h-5 fill-transparent"></i>
+            </button>
+          </div>
+          <h3 class="font-serif text-lg font-bold group-hover:text-italian-terracotta transition duration-300">Tuscan Chianti Classico</h3>
+          <p class="text-xs text-italian-chocolate/85 dark:text-italian-cream/70 leading-relaxed mt-2 mb-4">A rich, dry red wine sourced from heritage Tuscany estates. Served with olives.</p>
+          <div class="flex justify-between items-center border-t border-italian-chocolate/5 pt-4 mt-auto">
+            <span class="font-mono text-sm font-semibold">$9.00</span>
+            <span class="text-[10px] uppercase tracking-widest text-italian-chocolate/50">Glass</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Image Gallery (Lightbox Zoom) -->
+  <section class="py-24 bg-italian-ochre/15">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+      <div class="text-center mb-16">
+        <span class="text-xs uppercase tracking-widest font-semibold text-italian-terracotta">L'Ambiente</span>
+        <h2 class="font-serif text-3xl md:text-4xl font-extrabold mt-2">Roman Holiday Visuals</h2>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="galleryGrid">
+        <div class="aspect-square overflow-hidden bg-italian-cream rounded-sm border border-italian-chocolate/10 cursor-zoom-in relative group p-2">
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80" alt="Espresso extraction" class="w-full h-full object-cover filter sepia-[15%] hover:scale-105 transition duration-500" loading="lazy">
+        </div>
+        <div class="aspect-square overflow-hidden bg-italian-cream rounded-sm border border-italian-chocolate/10 cursor-zoom-in relative group p-2">
+          <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=600&q=80" alt="Vintage espresso scale" class="w-full h-full object-cover filter sepia-[15%] hover:scale-105 transition duration-500" loading="lazy">
+        </div>
+        <div class="aspect-square overflow-hidden bg-italian-cream rounded-sm border border-italian-chocolate/10 cursor-zoom-in relative group p-2">
+          <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=600&q=80" alt="Poured Latte cup" class="w-full h-full object-cover filter sepia-[15%] hover:scale-105 transition duration-500" loading="lazy">
+        </div>
+        <div class="aspect-square overflow-hidden bg-italian-cream rounded-sm border border-italian-chocolate/10 cursor-zoom-in relative group p-2">
+          <img src="https://images.unsplash.com/photo-1507133750040-4a8f57021571?auto=format&fit=crop&w=600&q=80" alt="Roman corner cafe tables" class="w-full h-full object-cover filter sepia-[15%] hover:scale-105 transition duration-500" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="fixed inset-0 z-50 bg-black/95 opacity-0 pointer-events-none transition-opacity duration-300 flex items-center justify-center p-6">
+    <button id="closeLightbox" class="absolute top-6 right-6 text-white hover:text-italian-terracotta transition"><i data-lucide="x" class="w-8 h-8"></i></button>
+    <img id="lightboxImg" src="" alt="Zoomed view" class="max-w-full max-h-[85vh] object-contain rounded border border-white/10 shadow-2xl">
+  </div>
+
+  <!-- Reviews / Testimonials Carousel -->
+  <section class="py-24 md:py-32 overflow-hidden">
+    <div class="max-w-4xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <span class="text-xs uppercase tracking-widest font-semibold text-italian-terracotta">Testimonianze</span>
+        <h2 class="font-serif text-3xl md:text-4xl font-extrabold mt-2">What Romans Say</h2>
+      </div>
+
+      <!-- Testimonial Slider -->
+      <div class="relative">
+        <div class="flex transition-transform duration-500 ease-in-out" id="carouselTrack" style="transform: translateX(0%);">
+          <div class="w-full shrink-0 px-4 text-center">
+            <p class="font-serif text-lg md:text-xl italic leading-relaxed text-italian-chocolate/80 dark:text-italian-cream/90">
+              "Bellissimo has preserved the true Roman espresso pull. The wood-roasted beans offer a caramelized finish I cannot find anywhere else in the city."
+            </p>
+            <h4 class="font-bold text-xs uppercase tracking-wider mt-6">Matteo Rossi</h4>
+            <p class="text-[10px] text-italian-terracotta font-semibold uppercase mt-1">Rome Food Gazette</p>
+          </div>
+          <div class="w-full shrink-0 px-4 text-center">
+            <p class="font-serif text-lg md:text-xl italic leading-relaxed text-italian-chocolate/80 dark:text-italian-cream/90">
+              "The Tiramisù is heavenly, and sitting on the open terrace under the warm afternoon sun feels exactly like a classic 1950s Roman holiday."
+            </p>
+            <h4 class="font-bold text-xs uppercase tracking-wider mt-6">Elena Bernardi</h4>
+            <p class="text-[10px] text-italian-terracotta font-semibold uppercase mt-1">Traveler & Writer</p>
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="flex justify-center gap-4 mt-12">
+          <button id="prevReviewBtn" class="p-2 border border-italian-chocolate/10 hover:border-italian-terracotta rounded-full transition"><i data-lucide="arrow-left" class="w-4 h-4"></i></button>
+          <button id="nextReviewBtn" class="p-2 border border-italian-chocolate/10 hover:border-italian-terracotta rounded-full transition"><i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Event Calendar & FAQ -->
+  <section id="events" class="py-24 bg-italian-ochre/15 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-16">
+      
+      <!-- Event Calendar (Left) -->
+      <div class="lg:col-span-6">
+        <span class="text-xs uppercase tracking-widest font-semibold text-italian-terracotta">Eventi</span>
+        <h2 class="font-serif text-3xl font-extrabold mt-2 mb-8">Roman Evenings</h2>
+        
+        <div class="flex flex-col gap-6">
+          <div class="flex gap-6 pb-6 border-b border-italian-chocolate/10">
+            <div class="text-center min-w-[50px]">
+              <span class="block text-2xl font-serif font-extrabold text-italian-forest dark:text-italian-ochre">08</span>
+              <span class="block text-[10px] uppercase font-bold tracking-widest text-italian-terracotta">Oct</span>
+            </div>
+            <div>
+              <h4 class="font-serif font-semibold text-base">Italian Opera & Espresso Pairing</h4>
+              <p class="text-xs text-italian-chocolate/80 dark:text-italian-cream/70 mt-1">Enjoy live performances of Puccini and Verdi on our terrace, accompanied by specialty ristretto selections.</p>
+              <span class="text-[10px] uppercase tracking-wider bg-italian-terracotta/15 text-italian-terracottaDark px-2 py-0.5 rounded font-semibold mt-2 inline-block">19:00 - 21:00 • Free Entry</span>
+            </div>
+          </div>
+
+          <div class="flex gap-6 pb-6 border-b border-italian-chocolate/10">
+            <div class="text-center min-w-[50px]">
+              <span class="block text-2xl font-serif font-extrabold text-italian-forest dark:text-italian-ochre">20</span>
+              <span class="block text-[10px] uppercase font-bold tracking-widest text-italian-terracotta">Oct</span>
+            </div>
+            <div>
+              <h4 class="font-serif font-semibold text-base">Cannoli Rolling & Pastry Masterclass</h4>
+              <p class="text-xs text-italian-chocolate/80 dark:text-italian-cream/70 mt-1">Our pastry chef teaches you standard shell shaping, wood-oven baking, and filling techniques.</p>
+              <span class="text-[10px] uppercase tracking-wider bg-italian-terracotta/15 text-italian-terracottaDark px-2 py-0.5 rounded font-semibold mt-2 inline-block">10:00 - 12:30 • $50</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ Accordion (Right) -->
+      <div class="lg:col-span-6">
+        <span class="text-xs uppercase tracking-widest font-semibold text-italian-terracotta">Risposte</span>
+        <h2 class="font-serif text-3xl font-extrabold mt-2 mb-8">Domande FAQ</h2>
+        
+        <div class="flex flex-col gap-4">
+          <div class="border-b border-italian-chocolate/10 pb-4">
+            <button class="faq-trigger w-full text-left flex justify-between items-center py-2 font-serif font-bold text-sm hover:text-italian-terracotta transition">
+              <span>Why is espresso served with water?</span>
+              <i data-lucide="plus" class="w-4 h-4 text-italian-terracotta transition-transform duration-300"></i>
+            </button>
+            <div class="faq-content max-h-0 overflow-hidden transition-all duration-300">
+              <p class="text-xs text-italian-chocolate/80 dark:text-italian-cream/75 mt-2 leading-relaxed">
+                In classical Italian coffee houses, espresso is accompanied by sparkling mineral water to cleanse your palate before taking the first rich sip.
+              </p>
+            </div>
+          </div>
+          <div class="border-b border-italian-chocolate/10 pb-4">
+            <button class="faq-trigger w-full text-left flex justify-between items-center py-2 font-serif font-bold text-sm hover:text-italian-terracotta transition">
+              <span>Do you offer gluten free pastries?</span>
+              <i data-lucide="plus" class="w-4 h-4 text-italian-terracotta transition-transform duration-300"></i>
+            </button>
+            <div class="faq-content max-h-0 overflow-hidden transition-all duration-300">
+              <p class="text-xs text-italian-chocolate/80 dark:text-italian-cream/75 mt-2 leading-relaxed">
+                Yes, our almond cookies (Amaretti) and chocolate cakes are naturally gluten-free and baked using heritage recipes.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Journal/Blog Section -->
+  <section id="blog" class="py-24 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+      <div class="text-center mb-16">
+        <span class="text-xs uppercase tracking-widest font-semibold text-italian-terracotta">Il Giornale</span>
+        <h2 class="font-serif text-3xl md:text-4xl font-extrabold mt-2">Articles & Roman Tales</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <article class="bg-white dark:bg-italian-chocolate border border-italian-chocolate/5 rounded-sm overflow-hidden group shadow-sm">
+          <div class="aspect-[16/10] overflow-hidden bg-italian-ochre p-1">
+            <img src="https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=500&q=80" alt="Wood fired roasting drum" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy">
+          </div>
+          <div class="p-6">
+            <span class="text-[9px] uppercase tracking-widest font-semibold text-italian-terracotta">Roasting • 6 Min Read</span>
+            <h3 class="font-serif text-base font-bold mt-2 group-hover:text-italian-terracotta transition"><a href="#">Wood Fire vs Modern Convection</a></h3>
+            <p class="text-xs text-italian-chocolate/80 dark:text-italian-cream/70 leading-relaxed mt-2">Discover how roasting over selected dry oak logs locks in sweetness and blocks acidity.</p>
+          </div>
+        </article>
+        <article class="bg-white dark:bg-italian-chocolate border border-italian-chocolate/5 rounded-sm overflow-hidden group shadow-sm">
+          <div class="aspect-[16/10] overflow-hidden bg-italian-ochre p-1">
+            <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=500&q=80" alt="Baking pastries in oven" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy">
+          </div>
+          <div class="p-6">
+            <span class="text-[9px] uppercase tracking-widest font-semibold text-italian-terracotta">Baking • 8 Min Read</span>
+            <h3 class="font-serif text-base font-bold mt-2 group-hover:text-italian-terracotta transition"><a href="#">The Perfect Sicilian Cannoli Shell</a></h3>
+            <p class="text-xs text-italian-chocolate/80 dark:text-italian-cream/70 leading-relaxed mt-2 font-light">Chef Giovanni details the importance of wine vinegar hydration in pastry rolling.</p>
+          </div>
+        </article>
+        <article class="bg-white dark:bg-italian-chocolate border border-italian-chocolate/5 rounded-sm overflow-hidden group shadow-sm">
+          <div class="aspect-[16/10] overflow-hidden bg-italian-ochre p-1">
+            <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=500&q=80" alt="Latte art details" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy">
+          </div>
+          <div class="p-6">
+            <span class="text-[9px] uppercase tracking-widest font-semibold text-italian-terracotta">Guides • 4 Min Read</span>
+            <h3 class="font-serif text-base font-bold mt-2 group-hover:text-italian-terracotta transition"><a href="#">The Art of the Ristretto Pour</a></h3>
+            <p class="text-xs text-italian-chocolate/80 dark:text-italian-cream/70 leading-relaxed mt-2 font-light">Understanding the ideal water ratios and pull timings for Roman espresso standards.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reservation Section -->
+  <section id="reservation" class="py-24 bg-italian-ochre/15 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-16">
+      
+      <!-- Copy -->
+      <div class="lg:col-span-5 flex flex-col justify-center">
+        <span class="text-xs uppercase tracking-widest font-semibold text-italian-terracotta mb-4">Prenotazioni</span>
+        <h2 class="font-serif text-3xl md:text-5xl font-extrabold mb-6">Arrange Table Placement</h2>
+        <p class="text-italian-chocolate/80 dark:text-italian-cream/80 leading-relaxed text-sm mb-6">
+          Advanced table bookings are recommended for weekend brunch and opera evenings. Walk-ins are accommodated at our copper espresso bar.
+        </p>
+        
+        <div class="flex items-center gap-4 text-xs font-semibold uppercase tracking-wider text-italian-forest">
+          <span class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-italian-terracotta"></i> Classical Seating</span>
+          <span class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-italian-terracotta"></i> 1950s Atmosphere</span>
+        </div>
+      </div>
+
+      <!-- Booking Form -->
+      <div class="lg:col-span-7 bg-white dark:bg-italian-chocolate p-8 border border-italian-chocolate/10 rounded-sm shadow-xl relative">
+        <div id="bookingSuccess" class="absolute inset-0 bg-white dark:bg-italian-chocolate z-10 flex flex-col items-center justify-center p-8 opacity-0 pointer-events-none transition-opacity duration-500">
+          <div class="w-16 h-16 bg-italian-terracotta/10 rounded-full flex items-center justify-center text-italian-terracotta mb-6 animate-bounce">
+            <i data-lucide="check-circle" class="w-8 h-8"></i>
+          </div>
+          <h3 class="font-serif text-2xl font-bold mb-2">Prenotazione Confermata</h3>
+          <p class="text-xs text-italian-chocolate/85 dark:text-italian-cream/70 text-center max-w-sm leading-relaxed mb-6">Your Roman holiday table has been reserved. A confirmation ticket has been emailed.</p>
+          <button id="bookingResetBtn" class="px-6 py-2.5 bg-italian-terracotta text-white text-xs font-semibold uppercase tracking-wider transition rounded-sm">Arrange Another Reservation</button>
+        </div>
+
+        <form id="reservationForm" class="flex flex-col gap-6" novalidate>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="flex flex-col">
+              <label for="resName" class="text-[10px] uppercase tracking-widest font-semibold mb-2">Patron Name</label>
+              <input type="text" id="resName" class="border border-italian-chocolate/15 dark:border-italian-cream/20 bg-italian-cream/10 focus:border-italian-terracotta focus:outline-none p-3 text-xs rounded-sm transition" required>
+              <span class="error-msg text-[10px] text-red-500 mt-1 opacity-0 transition-opacity">Name is required</span>
+            </div>
+            <div class="flex flex-col">
+              <label for="resEmail" class="text-[10px] uppercase tracking-widest font-semibold mb-2">Email Address</label>
+              <input type="email" id="resEmail" class="border border-italian-chocolate/15 dark:border-italian-cream/20 bg-italian-cream/10 focus:border-italian-terracotta focus:outline-none p-3 text-xs rounded-sm transition" required>
+              <span class="error-msg text-[10px] text-red-500 mt-1 opacity-0 transition-opacity">Valid email is required</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="flex flex-col">
+              <label for="resDate" class="text-[10px] uppercase tracking-widest font-semibold mb-2">Select Date</label>
+              <input type="date" id="resDate" class="border border-italian-chocolate/15 dark:border-italian-cream/20 bg-italian-cream/10 focus:border-italian-terracotta focus:outline-none p-3 text-xs rounded-sm transition" required>
+              <span class="error-msg text-[10px] text-red-500 mt-1 opacity-0 transition-opacity">Date is required</span>
+            </div>
+            <div class="flex flex-col">
+              <label for="resTime" class="text-[10px] uppercase tracking-widest font-semibold mb-2">Select Time</label>
+              <select id="resTime" class="border border-italian-chocolate/15 dark:border-italian-cream/20 bg-italian-cream/10 focus:border-italian-terracotta focus:outline-none p-3 text-xs rounded-sm transition" required>
+                <option value="">Choose...</option>
+                <option value="08:00">08:00 AM (Breakfast)</option>
+                <option value="11:30">11:30 AM (Lunch)</option>
+                <option value="15:30">03:30 PM (Aperitivo)</option>
+                <option value="19:00">07:00 PM (Opera Dinner)</option>
+              </select>
+              <span class="error-msg text-[10px] text-red-500 mt-1 opacity-0 transition-opacity">Select slot</span>
+            </div>
+            <div class="flex flex-col">
+              <label for="resGuests" class="text-[10px] uppercase tracking-widest font-semibold mb-2">Patron Count</label>
+              <select id="resGuests" class="border border-italian-chocolate/15 dark:border-italian-cream/20 bg-italian-cream/10 focus:border-italian-terracotta focus:outline-none p-3 text-xs rounded-sm transition" required>
+                <option value="">Choose...</option>
+                <option value="1">1 Person</option>
+                <option value="2">2 Persons</option>
+                <option value="4">4 Persons</option>
+                <option value="6">6+ Persons</option>
+              </select>
+              <span class="error-msg text-[10px] text-red-500 mt-1 opacity-0 transition-opacity">Select count</span>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-4 bg-italian-forest hover:bg-italian-forestDark text-white transition text-xs font-semibold uppercase tracking-wider rounded-sm mt-4">
+            Confirm Prenotazione
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Loyalty Program & Gift Card Section -->
+  <section class="py-24 bg-white dark:bg-italian-chocolate border-t border-italian-chocolate/5">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-2 gap-12">
+      <!-- Loyalty Program -->
+      <div class="p-8 border border-italian-chocolate/15 rounded bg-italian-cream/40 dark:bg-italian-chocolate/20 flex flex-col justify-between">
+        <div>
+          <i data-lucide="award" class="w-8 h-8 text-italian-terracotta mb-4"></i>
+          <h3 class="font-serif text-xl font-bold uppercase tracking-wider mb-2">Il Circolo Club</h3>
+          <p class="text-xs text-italian-chocolate/80 dark:text-italian-cream/70 leading-relaxed mb-6">Receive stamp certifications on every wood-fired espresso order. Every 8th classic pull is free.</p>
+        </div>
+        
+        <div class="bg-white dark:bg-italian-chocolate border border-italian-chocolate/15 p-5 rounded-sm flex justify-between items-center">
+          <div class="flex gap-2" id="loyaltyStamps">
+            <span class="w-6 h-6 rounded-full border border-italian-terracotta flex items-center justify-center text-[10px] bg-italian-terracotta text-white font-bold">1</span>
+            <span class="w-6 h-6 rounded-full border border-italian-terracotta flex items-center justify-center text-[10px] bg-italian-terracotta text-white font-bold">2</span>
+            <span class="w-6 h-6 rounded-full border border-italian-terracotta flex items-center justify-center text-[10px] bg-italian-terracotta text-white font-bold">3</span>
+            <span class="w-6 h-6 rounded-full border border-italian-terracotta/30 flex items-center justify-center text-[10px]"></span>
+            <span class="w-6 h-6 rounded-full border border-italian-terracotta/30 flex items-center justify-center text-[10px]"></span>
+            <span class="w-6 h-6 rounded-full border border-italian-terracotta/30 flex items-center justify-center text-[10px]"></span>
+            <span class="w-6 h-6 rounded-full border border-italian-terracotta/30 flex items-center justify-center text-[10px]"></span>
+            <span class="w-6 h-6 rounded-full border border-italian-terracotta/30 flex items-center justify-center text-[10px]"><i data-lucide="gift" class="w-3 h-3 text-italian-terracotta"></i></span>
+          </div>
+          <button id="addStampBtn" class="px-4 py-2 border border-italian-chocolate/15 text-[9px] uppercase font-bold tracking-wider rounded-sm transition">Add Stamp</button>
+        </div>
+      </div>
+
+      <!-- Gift Cards -->
+      <div class="p-8 border border-italian-chocolate/15 rounded bg-italian-cream/40 dark:bg-italian-chocolate/20 flex flex-col justify-between">
+        <div>
+          <i data-lucide="gift" class="w-8 h-8 text-italian-terracotta mb-4"></i>
+          <h3 class="font-serif text-xl font-bold uppercase tracking-wider mb-2">Bellissimo Gift Vouchers</h3>
+          <p class="text-xs text-italian-chocolate/80 dark:text-italian-cream/70 leading-relaxed mb-6">Gift Roman culinary hospitality. Send custom digital dining vouchers to friends instantly.</p>
+        </div>
+        
+        <div class="flex gap-3">
+          <button class="gift-val-btn px-4 py-2 bg-white dark:bg-italian-chocolate border border-italian-terracotta text-[10px] font-mono font-bold rounded-sm">$25</button>
+          <button class="gift-val-btn px-4 py-2 bg-white dark:bg-italian-chocolate border border-italian-chocolate/15 text-[10px] font-mono text-italian-chocolate/60 rounded-sm">$50</button>
+          <button class="gift-val-btn px-4 py-2 bg-white dark:bg-italian-chocolate border border-italian-chocolate/15 text-[10px] font-mono text-italian-chocolate/60 rounded-sm">$100</button>
+          <button id="buyGiftBtn" class="ml-auto px-5 py-2 bg-italian-forest hover:bg-italian-forestDark text-white text-[10px] uppercase font-bold tracking-wider rounded-sm transition">Purchase</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Careers -->
+  <section id="careers" class="py-24 bg-italian-ochre/15 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-16">
+      <div class="lg:col-span-5 flex flex-col justify-center">
+        <span class="text-xs uppercase tracking-widest font-semibold text-italian-terracotta mb-4">Join Bellissimo</span>
+        <h2 class="font-serif text-3xl md:text-4xl font-extrabold mb-6 uppercase">Classic Artistry</h2>
+        <p class="text-italian-chocolate/85 dark:text-italian-cream/80 leading-relaxed text-sm mb-6">
+          We welcome classical baristas and wood-fired pastry cooks passionate about Roman hospitality traditions.
+        </p>
+      </div>
+
+      <div class="lg:col-span-7 flex flex-col gap-4">
+        <div class="p-6 bg-white dark:bg-italian-chocolate border border-italian-chocolate/15 rounded-sm flex justify-between items-center group hover:border-italian-terracotta transition duration-300">
+          <div>
+            <h4 class="font-serif font-bold text-base text-italian-forest dark:text-italian-ochre">Espresso Barista</h4>
+            <p class="text-xs text-italian-chocolate/60 dark:text-italian-cream/60 mt-1">Rome • Full-Time</p>
+          </div>
+          <a href="#contact" class="px-4 py-2 border border-italian-chocolate/20 group-hover:border-italian-terracotta text-[10px] uppercase font-semibold tracking-wider rounded-sm transition">Apply</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contatti & Location -->
+  <section id="contact" class="py-24 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-16">
+      
+      <!-- Contact Info -->
+      <div class="lg:col-span-5 flex flex-col justify-between">
+        <div>
+          <span class="text-xs uppercase tracking-widest font-semibold text-italian-terracotta mb-4">Contatti</span>
+          <h2 class="font-serif text-3xl font-bold uppercase tracking-wide mb-6">The Roman Spot</h2>
+          
+          <div class="flex flex-col gap-4 text-sm mb-8 text-italian-chocolate/80 dark:text-italian-cream/85">
+            <p class="flex items-start gap-3"><i data-lucide="map-pin" class="text-italian-terracotta shrink-0 mt-0.5 w-4 h-4"></i> Via del Corso 12, 00186 Roma, Italy</p>
+            <p class="flex items-start gap-3"><i data-lucide="phone" class="text-italian-terracotta shrink-0 mt-0.5 w-4 h-4"></i> +39 06 123 4567</p>
+            <p class="flex items-start gap-3"><i data-lucide="mail" class="text-italian-terracotta shrink-0 mt-0.5 w-4 h-4"></i> ciao@caffebellissimo.it</p>
+            <p class="flex items-start gap-3"><i data-lucide="clock" class="text-italian-terracotta shrink-0 mt-0.5 w-4 h-4"></i> Open Daily: 07:00 - 23:00</p>
+          </div>
+        </div>
+
+        <!-- Google Maps Styled Visualizer -->
+        <div class="w-full aspect-[16/10] bg-white dark:bg-italian-chocolate border border-italian-chocolate/15 rounded flex items-center justify-center relative overflow-hidden group shadow-md p-2">
+          <div class="absolute inset-0 bg-[radial-gradient(#C85C42_1px,transparent_1px)] [background-size:20px_20px] opacity-20"></div>
+          
+          <svg class="absolute inset-0 w-full h-full stroke-italian-terracotta/15" viewBox="0 0 200 100" fill="none">
+            <path d="M-10,30 L210,90" stroke-width="2" />
+            <path d="M60,-10 C80,40 100,70 120,110" stroke-width="2" />
+          </svg>
+
+          <!-- Pin -->
+          <div class="relative z-10 flex flex-col items-center group-hover:scale-105 transition duration-300">
+            <div class="w-8 h-8 bg-italian-terracotta text-white rounded-full flex items-center justify-center shadow-lg"><i data-lucide="map-pin" class="w-4 h-4"></i></div>
+            <span class="text-[9px] uppercase tracking-widest font-bold bg-white dark:bg-italian-chocolate px-2 py-0.5 rounded shadow mt-2 border border-italian-chocolate/10">BELLISSIMO</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Message Form -->
+      <div class="lg:col-span-7 bg-white dark:bg-italian-chocolate p-8 border border-italian-chocolate/15 rounded shadow-xl relative flex flex-col justify-between">
+        
+        <div id="contactSuccess" class="absolute inset-0 bg-white dark:bg-italian-chocolate z-10 flex flex-col items-center justify-center p-8 opacity-0 pointer-events-none transition-opacity duration-500">
+          <div class="w-12 h-12 bg-italian-terracotta/10 text-italian-terracotta rounded-full flex items-center justify-center mb-4"><i data-lucide="send" class="w-5 h-5"></i></div>
+          <h3 class="font-serif text-xl font-bold mb-2">Messaggio Inviato</h3>
+          <p class="text-xs text-italian-chocolate/70 dark:text-italian-cream/70 text-center max-w-xs leading-relaxed font-light">Thank you. We respond to all inquiries within 24 hours.</p>
+        </div>
+
+        <form id="contactForm" class="flex flex-col gap-6" novalidate>
+          <h3 class="font-serif text-xl font-bold border-b border-italian-chocolate/15 pb-4 mb-2 uppercase tracking-wider text-italian-forest dark:text-italian-ochre">Invia un Messaggio</h3>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="flex flex-col">
+              <label for="contactName" class="text-[10px] uppercase tracking-widest font-semibold mb-2">Patron Name</label>
+              <input type="text" id="contactName" class="border border-italian-chocolate/15 dark:border-italian-cream/20 bg-italian-cream/10 focus:border-italian-terracotta focus:outline-none p-3 text-xs rounded-sm transition" required>
+              <span class="error-msg text-[10px] text-red-500 mt-1 opacity-0 transition-opacity">Name is required</span>
+            </div>
+            <div class="flex flex-col">
+              <label for="contactEmail" class="text-[10px] uppercase tracking-widest font-semibold mb-2">Email Address</label>
+              <input type="email" id="contactEmail" class="border border-italian-chocolate/15 dark:border-italian-cream/20 bg-italian-cream/10 focus:border-italian-terracotta focus:outline-none p-3 text-xs rounded-sm transition" required>
+              <span class="error-msg text-[10px] text-red-500 mt-1 opacity-0 transition-opacity">Valid email is required</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col">
+            <label for="contactMsg" class="text-[10px] uppercase tracking-widest font-semibold mb-2">Message details</label>
+            <textarea id="contactMsg" rows="5" class="border border-italian-chocolate/15 dark:border-italian-cream/20 bg-italian-cream/10 focus:border-italian-terracotta focus:outline-none p-3 text-xs rounded-sm transition resize-none" required></textarea>
+            <span class="error-msg text-[10px] text-red-500 mt-1 opacity-0 transition-opacity">Message detail is required</span>
+          </div>
+
+          <button type="submit" class="w-full py-4 bg-italian-forest hover:bg-italian-forestDark text-white transition text-xs font-semibold uppercase tracking-wider rounded-sm mt-2">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-italian-chocolate text-italian-cream/70 py-16 dark:border-t dark:border-italian-chocolate/20">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-4 gap-12 border-b border-white/10 pb-12">
+      <div>
+        <h4 class="font-serif text-lg tracking-widest text-italian-ochre mb-4 uppercase">BELLISSIMO</h4>
+        <p class="text-xs leading-relaxed max-w-xs font-light">
+          An authentic Italian-themed retro cafe in Rome. Celebrating wood-roasted espresso pulls, traditional bakery recipes, and classic holiday mornings.
+        </p>
+      </div>
+
+      <!-- Links -->
+      <div>
+        <h5 class="text-[10px] uppercase tracking-widest font-bold text-italian-ochre mb-4">Esplora</h5>
+        <div class="flex flex-col gap-2.5 text-xs">
+          <a href="#about" class="hover:text-white transition">La Storia</a>
+          <a href="#menu" class="hover:text-white transition">Il Menu</a>
+          <a href="#quiz" class="hover:text-white transition">Tasting Quiz</a>
+          <a href="#events" class="hover:text-white transition">Eventi</a>
+          <a href="#careers" class="hover:text-white transition">Careers</a>
+        </div>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="md:col-span-2">
+        <h5 class="text-[10px] uppercase tracking-widest font-bold text-italian-ochre mb-4">Giornale Dispatch</h5>
+        <p class="text-xs leading-relaxed mb-4 max-w-sm font-light">Subscribe to receive roasting schedules, masterclass sign-ups, and regional wine invitation details.</p>
+        
+        <form id="newsletterForm" class="flex max-w-sm" novalidate>
+          <input type="email" id="newsEmail" placeholder="Your Email" class="w-full bg-white/10 border border-white/10 focus:border-italian-terracotta focus:outline-none px-4 text-xs text-white uppercase tracking-wider font-semibold rounded-l">
+          <button type="submit" class="px-6 py-3 bg-italian-terracotta hover:bg-italian-terracottaDark text-white text-[10px] uppercase font-bold tracking-widest rounded-r-sm transition">Subscribe</button>
+        </form>
+        <span id="newsSuccess" class="text-[10px] text-italian-ochre mt-2 inline-block opacity-0 transition-opacity">Registered successfully. Gratitude.</span>
+      </div>
+    </div>
+
+    <!-- Bottom -->
+    <div class="max-w-7xl mx-auto px-6 md:px-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-6 text-[10px] uppercase tracking-widest font-semibold text-italian-cream/40">
+      <p>© 2026 Caffè Bellissimo. All Rights Reserved. Crafted for Roman moments.</p>
+      <div class="flex gap-6">
+        <a href="#" class="hover:text-italian-ochre transition">@caffebellissimo.roma</a>
+        <a href="#" class="hover:text-italian-ochre transition">/caffebellissimo.roma</a>
+        <a href="#" class="hover:text-italian-ochre transition">Journal</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Utility Controls -->
+  <div class="fixed bottom-6 left-6 z-40 flex flex-col gap-3">
+    <!-- Back To Top Button -->
+    <button id="backToTop" class="w-10 h-10 bg-italian-forest text-white rounded-full flex items-center justify-center shadow-lg transform translate-y-20 scale-0 opacity-0 transition-all duration-300 border border-italian-forest/50" title="Back To Top">
+      <i data-lucide="arrow-up" class="w-4 h-4"></i>
+    </button>
+  </div>
+
+  <div class="fixed bottom-6 right-6 z-40 flex flex-col gap-3">
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/39061234567" target="_blank" class="w-12 h-12 bg-[#25D366] text-white rounded-full flex items-center justify-center shadow-lg hover:scale-105 transition-transform" title="Chat on WhatsApp">
+      <i data-lucide="message-square" class="w-5 h-5"></i>
+    </a>
+    <!-- Floating Call -->
+    <a href="tel:+39061234567" class="w-12 h-12 bg-italian-forest text-white rounded-full flex items-center justify-center shadow-lg hover:scale-105 transition-transform" title="Concierge Desk">
+      <i data-lucide="phone" class="w-5 h-5"></i>
+    </a>
+  </div>
+
+  <!-- Custom Script -->
+  <script src="app.js"></script>
+</body>
+</html>
